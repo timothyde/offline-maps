@@ -68,3 +68,11 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Map data
+/data/
+/src/assets/*.pbf
+/src/assets/*.pmtiles
+
+# Playwright
+/.playwright-mcp/
