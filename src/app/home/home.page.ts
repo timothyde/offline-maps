@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import * as maplibregl from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 
@@ -8,10 +8,11 @@ import { Protocol } from 'pmtiles';
   styleUrls: ['home.page.scss'],
   standalone: false,
 })
-export class HomePage implements AfterViewInit {
+export class HomePage implements AfterViewInit, OnDestroy {
   @ViewChild('mapContainer') mapContainer!: ElementRef<HTMLDivElement>;
 
   private map!: maplibregl.Map;
+  private resizeObserver!: ResizeObserver;
 
   ngAfterViewInit(): void {
     const protocol = new Protocol();
@@ -27,7 +28,14 @@ export class HomePage implements AfterViewInit {
     });
 
     this.map.addControl(new maplibregl.NavigationControl(), 'top-right');
-    this.map.once('load', () => this.map.resize());
+
+    this.resizeObserver = new ResizeObserver(() => this.map.resize());
+    this.resizeObserver.observe(this.mapContainer.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    this.resizeObserver.disconnect();
+    this.map.remove();
   }
 
   private buildStyle(tilesUrl: string): maplibregl.StyleSpecification {
