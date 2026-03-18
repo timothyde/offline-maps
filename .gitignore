@@ -73,6 +73,7 @@ Thumbs.db
 /data/
 /src/assets/*.pbf
 /src/assets/*.pmtiles
+/src/assets/fonts/
 
 # Playwright
 /.playwright-mcp/

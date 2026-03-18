@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import * as maplibregl from 'maplibre-gl';
-import { Protocol } from 'pmtiles';
+import { PMTiles, Protocol } from 'pmtiles';
 
 @Component({
   selector: 'app-home',
@@ -14,11 +14,16 @@ export class HomePage implements AfterViewInit, OnDestroy {
   private map!: maplibregl.Map;
   private resizeObserver!: ResizeObserver;
 
-  ngAfterViewInit(): void {
+  async ngAfterViewInit(): Promise<void> {
     const protocol = new Protocol();
     maplibregl.addProtocol('pmtiles', protocol.tile);
 
-    const tilesUrl = `pmtiles://${window.location.origin}/assets/nrw.pmtiles`;
+    const bareUrl = `${window.location.origin}/assets/nrw.pmtiles`;
+    const pmtiles = new PMTiles(bareUrl);
+    await pmtiles.getHeader();
+    protocol.add(pmtiles);
+
+    const tilesUrl = `pmtiles://${bareUrl}`;
 
     this.map = new maplibregl.Map({
       container: this.mapContainer.nativeElement,
@@ -41,7 +46,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
   private buildStyle(tilesUrl: string): maplibregl.StyleSpecification {
     return {
       version: 8,
-      glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+      glyphs: `${window.location.origin}/assets/fonts/{fontstack}/{range}.pbf`,
       sources: {
         openmaptiles: {
           type: 'vector',
