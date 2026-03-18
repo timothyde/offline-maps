@@ -1,3 +1,17 @@
 <ion-content [fullscreen]="true">
   <div #mapContainer id="map"></div>
+
+  <ion-fab vertical="bottom" horizontal="start" slot="fixed">
+    <ion-fab-button (click)="downloadNrw()"
+                    [disabled]="isDownloading || isOffline"
+                    color="primary">
+      <ion-icon [name]="isOffline ? 'checkmark-circle-outline' : 'cloud-download-outline'">
+      </ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-progress-bar *ngIf="isDownloading"
+                    [value]="downloadProgress"
+                    style="position:fixed; bottom:0; left:0; right:0; z-index:100">
+  </ion-progress-bar>
 </ion-content>

@@ -10,7 +10,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "download-fonts": "node scripts/download-fonts.mjs"
+    "download-fonts": "node scripts/download-fonts.mjs",
+    "tile-server": "node tile-server.mjs"
   },
   "private": true,
   "dependencies": {
