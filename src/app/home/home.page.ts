@@ -211,7 +211,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
           'source-layer': 'place',
           filter: ['in', 'class', 'city', 'town'],
           layout: {
-            'text-field': ['get', 'name:de', ['get', 'name']],
+            'text-field': ['coalesce', ['get', 'name:de'], ['get', 'name']],
             'text-font': ['Noto Sans Regular'],
             'text-size': ['interpolate', ['linear'], ['zoom'], 6, 10, 12, 14],
             'text-anchor': 'center',
@@ -226,7 +226,7 @@ export class HomePage implements AfterViewInit, OnDestroy {
           filter: ['in', 'class', 'village', 'suburb'],
           minzoom: 11,
           layout: {
-            'text-field': ['get', 'name:de', ['get', 'name']],
+            'text-field': ['coalesce', ['get', 'name:de'], ['get', 'name']],
             'text-font': ['Noto Sans Regular'],
             'text-size': 11,
           },
